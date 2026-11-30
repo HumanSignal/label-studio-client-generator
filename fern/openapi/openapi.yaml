@@ -24756,6 +24756,12 @@ components:
           description: Maximum additional annotators
           nullable: true
           type: integer
+        max_extra_annotations:
+          description: Maximum extra annotations Low Agreement Resolution can add to the project, beyond each task's Annotations per task. Null means no limit.
+          maximum: 2147483647
+          minimum: 1
+          nullable: true
+          type: integer
         maximum_annotations:
           description: Annotations per task
           maximum: 2147483647
@@ -34390,6 +34396,12 @@ components:
           description: Maximum additional annotators
           nullable: true
           type: integer
+        max_extra_annotations:
+          description: Maximum extra annotations Low Agreement Resolution can add to the project, beyond each task's Annotations per task. Null means no limit.
+          maximum: 2147483647
+          minimum: 1
+          nullable: true
+          type: integer
         maximum_annotations:
           description: Annotations per task
           maximum: 2147483647
@@ -35555,6 +35567,12 @@ components:
           type: string
         max_additional_annotators_assignable:
           description: Maximum additional annotators
+          nullable: true
+          type: integer
+        max_extra_annotations:
+          description: Maximum extra annotations Low Agreement Resolution can add to the project, beyond each task's Annotations per task. Null means no limit.
+          maximum: 2147483647
+          minimum: 1
           nullable: true
           type: integer
         maximum_annotations:
@@ -41160,6 +41178,12 @@ components:
           type: string
         max_additional_annotators_assignable:
           description: Maximum additional annotators
+          nullable: true
+          type: integer
+        max_extra_annotations:
+          description: Maximum extra annotations Low Agreement Resolution can add to the project, beyond each task's Annotations per task. Null means no limit.
+          maximum: 2147483647
+          minimum: 1
           nullable: true
           type: integer
         maximum_annotations:
