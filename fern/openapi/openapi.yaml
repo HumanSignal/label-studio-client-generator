@@ -24601,7 +24601,7 @@ components:
           type: string
         dm_column_defaults:
           additionalProperties: false
-          description: Soft Data Manager column visibility and order defaults. Returned on project reads for every role so Data Manager can apply them at runtime; Managers and above may set this. explore is the main grid (shared order, role-keyed visible lists). labeling is reserved for independent Quick View defaults. On update, omitted surfaces keep their stored values; send null to clear both surfaces.
+          description: Soft Data Manager column visibility and order defaults. Returned on project reads for every role so Data Manager can apply them at runtime; Managers and above may set this. explore is the main grid (order for Managers+ and Reviewers, optional order_by_role.AN for Annotators, role-keyed visible lists). labeling is reserved for independent Quick View defaults. On update, omitted surfaces keep their stored values; send null to clear both surfaces.
           nullable: true
           properties:
             explore:
@@ -24609,10 +24609,19 @@ components:
               description: Main Data Manager grid.
               properties:
                 order:
-                  description: Shared column id order for this surface.
+                  description: Column id order for this surface (Managers+ and Reviewers on explore).
                   items:
                     type: string
                   type: array
+                order_by_role:
+                  additionalProperties: false
+                  description: Explore only. AN is the Annotators own column order; absent or empty inherits order.
+                  properties:
+                    AN:
+                      items:
+                        type: string
+                      type: array
+                  type: object
                 visible:
                   additionalProperties:
                     items:
@@ -24626,10 +24635,19 @@ components:
               description: Quick View (reserved).
               properties:
                 order:
-                  description: Shared column id order for this surface.
+                  description: Column id order for this surface (Managers+ and Reviewers on explore).
                   items:
                     type: string
                   type: array
+                order_by_role:
+                  additionalProperties: false
+                  description: Explore only. AN is the Annotators own column order; absent or empty inherits order.
+                  properties:
+                    AN:
+                      items:
+                        type: string
+                      type: array
+                  type: object
                 visible:
                   additionalProperties:
                     items:
@@ -34225,7 +34243,7 @@ components:
           readOnly: true
         dm_column_defaults:
           additionalProperties: false
-          description: Soft Data Manager column visibility and order defaults. Returned on project reads for every role so Data Manager can apply them at runtime; Managers and above may set this. explore is the main grid (shared order, role-keyed visible lists). labeling is reserved for independent Quick View defaults. On update, omitted surfaces keep their stored values; send null to clear both surfaces.
+          description: Soft Data Manager column visibility and order defaults. Returned on project reads for every role so Data Manager can apply them at runtime; Managers and above may set this. explore is the main grid (order for Managers+ and Reviewers, optional order_by_role.AN for Annotators, role-keyed visible lists). labeling is reserved for independent Quick View defaults. On update, omitted surfaces keep their stored values; send null to clear both surfaces.
           nullable: true
           properties:
             explore:
@@ -34233,10 +34251,19 @@ components:
               description: Main Data Manager grid.
               properties:
                 order:
-                  description: Shared column id order for this surface.
+                  description: Column id order for this surface (Managers+ and Reviewers on explore).
                   items:
                     type: string
                   type: array
+                order_by_role:
+                  additionalProperties: false
+                  description: Explore only. AN is the Annotators own column order; absent or empty inherits order.
+                  properties:
+                    AN:
+                      items:
+                        type: string
+                      type: array
+                  type: object
                 visible:
                   additionalProperties:
                     items:
@@ -34250,10 +34277,19 @@ components:
               description: Quick View (reserved).
               properties:
                 order:
-                  description: Shared column id order for this surface.
+                  description: Column id order for this surface (Managers+ and Reviewers on explore).
                   items:
                     type: string
                   type: array
+                order_by_role:
+                  additionalProperties: false
+                  description: Explore only. AN is the Annotators own column order; absent or empty inherits order.
+                  properties:
+                    AN:
+                      items:
+                        type: string
+                      type: array
+                  type: object
                 visible:
                   additionalProperties:
                     items:
@@ -34716,7 +34752,7 @@ components:
           readOnly: true
         dm_column_defaults:
           additionalProperties: false
-          description: Soft Data Manager column visibility and order defaults. Returned on project reads for every role so Data Manager can apply them at runtime; Managers and above may set this. explore is the main grid (shared order, role-keyed visible lists). labeling is reserved for independent Quick View defaults. On update, omitted surfaces keep their stored values; send null to clear both surfaces.
+          description: Soft Data Manager column visibility and order defaults. Returned on project reads for every role so Data Manager can apply them at runtime; Managers and above may set this. explore is the main grid (order for Managers+ and Reviewers, optional order_by_role.AN for Annotators, role-keyed visible lists). labeling is reserved for independent Quick View defaults. On update, omitted surfaces keep their stored values; send null to clear both surfaces.
           nullable: true
           properties:
             explore:
@@ -34724,10 +34760,19 @@ components:
               description: Main Data Manager grid.
               properties:
                 order:
-                  description: Shared column id order for this surface.
+                  description: Column id order for this surface (Managers+ and Reviewers on explore).
                   items:
                     type: string
                   type: array
+                order_by_role:
+                  additionalProperties: false
+                  description: Explore only. AN is the Annotators own column order; absent or empty inherits order.
+                  properties:
+                    AN:
+                      items:
+                        type: string
+                      type: array
+                  type: object
                 visible:
                   additionalProperties:
                     items:
@@ -34741,10 +34786,19 @@ components:
               description: Quick View (reserved).
               properties:
                 order:
-                  description: Shared column id order for this surface.
+                  description: Column id order for this surface (Managers+ and Reviewers on explore).
                   items:
                     type: string
                   type: array
+                order_by_role:
+                  additionalProperties: false
+                  description: Explore only. AN is the Annotators own column order; absent or empty inherits order.
+                  properties:
+                    AN:
+                      items:
+                        type: string
+                      type: array
+                  type: object
                 visible:
                   additionalProperties:
                     items:
@@ -35001,7 +35055,7 @@ components:
           type: string
         dm_column_defaults:
           additionalProperties: false
-          description: Soft Data Manager column visibility and order defaults. Returned on project reads for every role so Data Manager can apply them at runtime; Managers and above may set this. explore is the main grid (shared order, role-keyed visible lists). labeling is reserved for independent Quick View defaults. On update, omitted surfaces keep their stored values; send null to clear both surfaces.
+          description: Soft Data Manager column visibility and order defaults. Returned on project reads for every role so Data Manager can apply them at runtime; Managers and above may set this. explore is the main grid (order for Managers+ and Reviewers, optional order_by_role.AN for Annotators, role-keyed visible lists). labeling is reserved for independent Quick View defaults. On update, omitted surfaces keep their stored values; send null to clear both surfaces.
           nullable: true
           properties:
             explore:
@@ -35009,10 +35063,19 @@ components:
               description: Main Data Manager grid.
               properties:
                 order:
-                  description: Shared column id order for this surface.
+                  description: Column id order for this surface (Managers+ and Reviewers on explore).
                   items:
                     type: string
                   type: array
+                order_by_role:
+                  additionalProperties: false
+                  description: Explore only. AN is the Annotators own column order; absent or empty inherits order.
+                  properties:
+                    AN:
+                      items:
+                        type: string
+                      type: array
+                  type: object
                 visible:
                   additionalProperties:
                     items:
@@ -35026,10 +35089,19 @@ components:
               description: Quick View (reserved).
               properties:
                 order:
-                  description: Shared column id order for this surface.
+                  description: Column id order for this surface (Managers+ and Reviewers on explore).
                   items:
                     type: string
                   type: array
+                order_by_role:
+                  additionalProperties: false
+                  description: Explore only. AN is the Annotators own column order; absent or empty inherits order.
+                  properties:
+                    AN:
+                      items:
+                        type: string
+                      type: array
+                  type: object
                 visible:
                   additionalProperties:
                     items:
@@ -35338,7 +35410,7 @@ components:
           readOnly: true
         dm_column_defaults:
           additionalProperties: false
-          description: Soft Data Manager column visibility and order defaults. Returned on project reads for every role so Data Manager can apply them at runtime; Managers and above may set this. explore is the main grid (shared order, role-keyed visible lists). labeling is reserved for independent Quick View defaults. On update, omitted surfaces keep their stored values; send null to clear both surfaces.
+          description: Soft Data Manager column visibility and order defaults. Returned on project reads for every role so Data Manager can apply them at runtime; Managers and above may set this. explore is the main grid (order for Managers+ and Reviewers, optional order_by_role.AN for Annotators, role-keyed visible lists). labeling is reserved for independent Quick View defaults. On update, omitted surfaces keep their stored values; send null to clear both surfaces.
           nullable: true
           properties:
             explore:
@@ -35346,10 +35418,19 @@ components:
               description: Main Data Manager grid.
               properties:
                 order:
-                  description: Shared column id order for this surface.
+                  description: Column id order for this surface (Managers+ and Reviewers on explore).
                   items:
                     type: string
                   type: array
+                order_by_role:
+                  additionalProperties: false
+                  description: Explore only. AN is the Annotators own column order; absent or empty inherits order.
+                  properties:
+                    AN:
+                      items:
+                        type: string
+                      type: array
+                  type: object
                 visible:
                   additionalProperties:
                     items:
@@ -35363,10 +35444,19 @@ components:
               description: Quick View (reserved).
               properties:
                 order:
-                  description: Shared column id order for this surface.
+                  description: Column id order for this surface (Managers+ and Reviewers on explore).
                   items:
                     type: string
                   type: array
+                order_by_role:
+                  additionalProperties: false
+                  description: Explore only. AN is the Annotators own column order; absent or empty inherits order.
+                  properties:
+                    AN:
+                      items:
+                        type: string
+                      type: array
+                  type: object
                 visible:
                   additionalProperties:
                     items:
@@ -40955,7 +41045,7 @@ components:
           type: string
         dm_column_defaults:
           additionalProperties: false
-          description: Soft Data Manager column visibility and order defaults. Returned on project reads for every role so Data Manager can apply them at runtime; Managers and above may set this. explore is the main grid (shared order, role-keyed visible lists). labeling is reserved for independent Quick View defaults. On update, omitted surfaces keep their stored values; send null to clear both surfaces.
+          description: Soft Data Manager column visibility and order defaults. Returned on project reads for every role so Data Manager can apply them at runtime; Managers and above may set this. explore is the main grid (order for Managers+ and Reviewers, optional order_by_role.AN for Annotators, role-keyed visible lists). labeling is reserved for independent Quick View defaults. On update, omitted surfaces keep their stored values; send null to clear both surfaces.
           nullable: true
           properties:
             explore:
@@ -40963,10 +41053,19 @@ components:
               description: Main Data Manager grid.
               properties:
                 order:
-                  description: Shared column id order for this surface.
+                  description: Column id order for this surface (Managers+ and Reviewers on explore).
                   items:
                     type: string
                   type: array
+                order_by_role:
+                  additionalProperties: false
+                  description: Explore only. AN is the Annotators own column order; absent or empty inherits order.
+                  properties:
+                    AN:
+                      items:
+                        type: string
+                      type: array
+                  type: object
                 visible:
                   additionalProperties:
                     items:
@@ -40980,10 +41079,19 @@ components:
               description: Quick View (reserved).
               properties:
                 order:
-                  description: Shared column id order for this surface.
+                  description: Column id order for this surface (Managers+ and Reviewers on explore).
                   items:
                     type: string
                   type: array
+                order_by_role:
+                  additionalProperties: false
+                  description: Explore only. AN is the Annotators own column order; absent or empty inherits order.
+                  properties:
+                    AN:
+                      items:
+                        type: string
+                      type: array
+                  type: object
                 visible:
                   additionalProperties:
                     items:
