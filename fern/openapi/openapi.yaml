@@ -24154,11 +24154,11 @@ components:
           minLength: 1
           type: string
         region:
-          description: The AWS region for the Lambda function. Uses default if not provided.
+          description: Ignored. The Lambda region is the server-configured custom-metric region.
           nullable: true
           type: string
         role:
-          description: The AWS IAM role ARN for the Lambda function. Uses default if not provided.
+          description: Ignored. The Lambda execution role is the server-configured custom-metric role.
           nullable: true
           type: string
       required:
@@ -29587,11 +29587,11 @@ components:
           minLength: 1
           type: string
         project:
-          description: The GCP project ID. Uses default if not provided.
+          description: Ignored. The Cloud Function project is the server-configured custom-metric project.
           nullable: true
           type: string
         region:
-          description: The GCP region for the Cloud Function. Uses default if not provided.
+          description: Ignored. The Cloud Function region is the server-configured custom-metric region.
           nullable: true
           type: string
       required:
