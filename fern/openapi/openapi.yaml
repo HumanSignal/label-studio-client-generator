@@ -24606,6 +24606,11 @@ components:
           type: string
         custom_interface_params:
           nullable: true
+        custom_interface_runtime_contract_era:
+          description: Runtime contract era for the project custom interface (defaults to 1 when unstamped).
+          nullable: true
+          readOnly: true
+          type: integer
         custom_script:
           description: Plugins
           type: string
@@ -24978,6 +24983,7 @@ components:
         - config_suitable_for_bulk_annotation
         - courses_enabled
         - created_at
+        - custom_interface_runtime_contract_era
         - data_types
         - description_short
         - finished_task_number
@@ -33535,6 +33541,10 @@ components:
           default: 0
           readOnly: true
           type: integer
+        runtime_contract_era:
+          description: Runtime contract era stamped on this interface (defaults to 1 when unstamped).
+          readOnly: true
+          type: integer
         scenarios:
           nullable: true
           type: string
@@ -33559,6 +33569,7 @@ components:
         - id
         - is_system
         - projects_count
+        - runtime_contract_era
         - title
         - updated_at
       type: object
@@ -33714,6 +33725,10 @@ components:
           minimum: 0
           nullable: true
           type: integer
+        runtime_contract_era:
+          description: Runtime contract era stamped on this interface (defaults to 1 when unstamped).
+          readOnly: true
+          type: integer
         title:
           maxLength: 500
           type: string
@@ -33744,6 +33759,7 @@ components:
         - id
         - is_system
         - projects_count
+        - runtime_contract_era
         - title
         - updated_at
         - versions
@@ -34254,6 +34270,11 @@ components:
           type: string
         custom_interface_params:
           nullable: true
+        custom_interface_runtime_contract_era:
+          description: Runtime contract era for the project custom interface (defaults to 1 when unstamped).
+          nullable: true
+          readOnly: true
+          type: integer
         custom_script:
           description: Plugins
           type: string
@@ -34613,6 +34634,7 @@ components:
         - config_suitable_for_bulk_annotation
         - courses_enabled
         - created_at
+        - custom_interface_runtime_contract_era
         - data_types
         - dm_column_access
         - finished_task_number
@@ -34783,6 +34805,11 @@ components:
           type: string
         custom_interface_params:
           nullable: true
+        custom_interface_runtime_contract_era:
+          description: Runtime contract era for the project custom interface (defaults to 1 when unstamped).
+          nullable: true
+          readOnly: true
+          type: integer
         description:
           description: Description (Public)
           nullable: true
@@ -35019,6 +35046,7 @@ components:
         - config_has_control_tags
         - config_suitable_for_bulk_annotation
         - created_at
+        - custom_interface_runtime_contract_era
         - dm_column_access
         - finished_task_number
         - ground_truth_number
@@ -35427,6 +35455,11 @@ components:
           type: string
         custom_interface_params:
           nullable: true
+        custom_interface_runtime_contract_era:
+          description: Runtime contract era for the project custom interface (defaults to 1 when unstamped).
+          nullable: true
+          readOnly: true
+          type: integer
         custom_script:
           description: Plugins
           type: string
@@ -35804,6 +35837,7 @@ components:
         - config_suitable_for_bulk_annotation
         - courses_enabled
         - created_at
+        - custom_interface_runtime_contract_era
         - data_types
         - dm_column_access
         - finished_task_number
