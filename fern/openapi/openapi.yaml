@@ -3997,6 +3997,33 @@ paths:
         - internal
       x-fern-sdk-group-name: interfaces
       x-fern-sdk-method-name: classic_replacements
+  /api/interfaces/deprecation-diagnostics/:
+    get:
+      description: |-
+        <Card href="https://humansignal.com/goenterprise">
+                <img style="pointer-events: none; margin-left: 0px; margin-right: 0px;" src="https://docs.humansignal.com/images/badge.svg" alt="Label Studio Enterprise badge"/>
+                <p style="margin-top: 10px; font-size: 14px;">
+                    This endpoint is not available in Label Studio Community Edition. [Learn more about Label Studio Enterprise](https://humansignal.com/goenterprise)
+                </p>
+            </Card>
+        Read-only inventory of saved Interfaces, active Projects, and Blueprints in the current organization that still rely on the Era-1 compatibility contract.
+      operationId: api_interfaces_deprecation_diagnostics_retrieve
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DeprecationDiagnosticsResponse'
+          description: ''
+      security:
+        - Token: []
+      summary: ✨ Inspect Era-1 interface deprecation readiness
+      tags:
+        - Interfaces
+      x-fern-audiences:
+        - internal
+      x-fern-sdk-group-name: interfaces
+      x-fern-sdk-method-name: deprecation_diagnostics
   /api/interfaces/{id}/:
     delete:
       description: |-
@@ -28843,6 +28870,98 @@ components:
         - AN
         - 'NO'
       type: string
+    DeprecationDiagnosticResource:
+      properties:
+        id:
+          type: integer
+        legacy_aliases:
+          items:
+            type: string
+          type: array
+        organization_id:
+          nullable: true
+          type: integer
+        runtime_contract_era:
+          type: integer
+        style_hazards:
+          items:
+            type: string
+          type: array
+        title:
+          type: string
+        unstamped:
+          type: boolean
+      required:
+        - id
+        - legacy_aliases
+        - organization_id
+        - runtime_contract_era
+        - style_hazards
+        - title
+        - unstamped
+      type: object
+    DeprecationDiagnosticSummary:
+      properties:
+        current_era:
+          type: integer
+        era1_blueprints:
+          type: integer
+        era1_interfaces:
+          type: integer
+        era1_projects:
+          type: integer
+        era2_blueprints:
+          type: integer
+        era2_interfaces:
+          type: integer
+        era2_projects:
+          type: integer
+        recommended_min_onprem_releases:
+          type: integer
+        shim_counts:
+          additionalProperties:
+            type: integer
+          type: object
+        total_era1_resources:
+          type: integer
+      required:
+        - current_era
+        - era1_blueprints
+        - era1_interfaces
+        - era1_projects
+        - era2_blueprints
+        - era2_interfaces
+        - era2_projects
+        - recommended_min_onprem_releases
+        - shim_counts
+        - total_era1_resources
+      type: object
+    DeprecationDiagnosticsResponse:
+      properties:
+        blueprints:
+          items:
+            $ref: '#/components/schemas/DeprecationDiagnosticResource'
+          type: array
+        interfaces:
+          items:
+            $ref: '#/components/schemas/DeprecationDiagnosticResource'
+          type: array
+        organization_id:
+          nullable: true
+          type: integer
+        projects:
+          items:
+            $ref: '#/components/schemas/DeprecationDiagnosticResource'
+          type: array
+        summary:
+          $ref: '#/components/schemas/DeprecationDiagnosticSummary'
+      required:
+        - blueprints
+        - interfaces
+        - organization_id
+        - projects
+        - summary
+      type: object
     Dimension:
       description: |-
         Serializer for Dimension model.
