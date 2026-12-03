@@ -31852,7 +31852,7 @@ components:
     LSEJWTSettings:
       properties:
         api_token_ttl_days:
-          maximum: 73000
+          maximum: 366
           minimum: 1
           type: integer
         api_tokens_enabled:
@@ -31868,7 +31868,7 @@ components:
     LSEJWTSettingsRequest:
       properties:
         api_token_ttl_days:
-          maximum: 73000
+          maximum: 366
           minimum: 1
           type: integer
         api_tokens_enabled:
