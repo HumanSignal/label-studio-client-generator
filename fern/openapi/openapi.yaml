@@ -936,6 +936,8 @@ paths:
                 Response:
                   summary: response
                   value:
+                    asked_dimensions:
+                      - bboxes
                     completed_by: 1
                     created_ago: ''
                     created_at: '2024-06-18T23:45:46.048490Z'
@@ -1005,6 +1007,8 @@ paths:
                 Response:
                   summary: response
                   value:
+                    asked_dimensions:
+                      - bboxes
                     completed_by: 1
                     created_ago: ''
                     created_at: '2024-06-18T23:45:46.048490Z'
@@ -22543,7 +22547,9 @@ paths:
                 Response:
                   summary: response
                   value:
-                    - completed_by: 1
+                    - asked_dimensions:
+                        - bboxes
+                      completed_by: 1
                       created_ago: ''
                       created_at: '2024-06-18T23:45:46.048490Z'
                       created_username: ''
@@ -22615,6 +22621,8 @@ paths:
                 Response:
                   summary: response
                   value:
+                    asked_dimensions:
+                      - bboxes
                     completed_by: 1
                     created_ago: ''
                     created_at: '2024-06-18T23:45:46.048490Z'
@@ -24638,6 +24646,10 @@ components:
           nullable: true
           readOnly: true
           type: integer
+        custom_interface_uses_partial_scope:
+          description: Whether the saved interface code reads the partialScope prop, so it can ask only the questions in a partial annotation's scope.
+          readOnly: true
+          type: boolean
         custom_script:
           description: Plugins
           type: string
@@ -24790,6 +24802,10 @@ components:
             maxLength: 255
             type: string
           type: array
+        low_agreement_partial_annotations:
+          default: true
+          description: 'On Interfaces projects with a dimension source, an additional annotator from Low Agreement Resolution is asked only the dimensions still below agreement_threshold. Off: they answer every question.'
+          type: boolean
         low_agreement_source:
           allOf:
             - $ref: '#/components/schemas/LowAgreementSourceEnum'
@@ -25027,6 +25043,7 @@ components:
         - courses_enabled
         - created_at
         - custom_interface_runtime_contract_era
+        - custom_interface_uses_partial_scope
         - data_types
         - description_short
         - finished_task_number
@@ -25129,6 +25146,13 @@ components:
         Note: The 'state' field will be populated from the queryset annotation
         if present, preventing N+1 queries. Use .with_state() on your queryset.
       properties:
+        asked_dimensions:
+          description: Names of the dimensions the annotator was asked, for a partial annotation. Null for a full annotation
+          items:
+            type: string
+          nullable: true
+          readOnly: true
+          type: array
         bulk_created:
           description: Annotation was created in bulk mode
           nullable: true
@@ -25234,6 +25258,7 @@ components:
           description: User skipped the task
           type: boolean
       required:
+        - asked_dimensions
         - created_ago
         - created_at
         - created_username
@@ -34420,6 +34445,10 @@ components:
           nullable: true
           readOnly: true
           type: integer
+        custom_interface_uses_partial_scope:
+          description: Whether the saved interface code reads the partialScope prop, so it can ask only the questions in a partial annotation's scope.
+          readOnly: true
+          type: boolean
         custom_script:
           description: Plugins
           type: string
@@ -34564,6 +34593,10 @@ components:
             maxLength: 255
             type: string
           type: array
+        low_agreement_partial_annotations:
+          default: true
+          description: 'On Interfaces projects with a dimension source, an additional annotator from Low Agreement Resolution is asked only the dimensions still below agreement_threshold. Off: they answer every question.'
+          type: boolean
         low_agreement_source:
           allOf:
             - $ref: '#/components/schemas/LowAgreementSourceEnum'
@@ -34796,6 +34829,7 @@ components:
         - courses_enabled
         - created_at
         - custom_interface_runtime_contract_era
+        - custom_interface_uses_partial_scope
         - data_types
         - dm_column_access
         - finished_task_number
@@ -35621,6 +35655,10 @@ components:
           nullable: true
           readOnly: true
           type: integer
+        custom_interface_uses_partial_scope:
+          description: Whether the saved interface code reads the partialScope prop, so it can ask only the questions in a partial annotation's scope.
+          readOnly: true
+          type: boolean
         custom_script:
           description: Plugins
           type: string
@@ -35765,6 +35803,10 @@ components:
             maxLength: 255
             type: string
           type: array
+        low_agreement_partial_annotations:
+          default: true
+          description: 'On Interfaces projects with a dimension source, an additional annotator from Low Agreement Resolution is asked only the dimensions still below agreement_threshold. Off: they answer every question.'
+          type: boolean
         low_agreement_source:
           allOf:
             - $ref: '#/components/schemas/LowAgreementSourceEnum'
@@ -36015,6 +36057,7 @@ components:
         - courses_enabled
         - created_at
         - custom_interface_runtime_contract_era
+        - custom_interface_uses_partial_scope
         - data_types
         - dm_column_access
         - finished_task_number
@@ -41394,6 +41437,10 @@ components:
             minLength: 1
             type: string
           type: array
+        low_agreement_partial_annotations:
+          default: true
+          description: 'On Interfaces projects with a dimension source, an additional annotator from Low Agreement Resolution is asked only the dimensions still below agreement_threshold. Off: they answer every question.'
+          type: boolean
         low_agreement_source:
           allOf:
             - $ref: '#/components/schemas/LowAgreementSourceEnum'
