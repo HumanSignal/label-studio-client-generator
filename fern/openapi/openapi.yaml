@@ -24804,7 +24804,7 @@ components:
           type: array
         low_agreement_partial_annotations:
           default: true
-          description: 'On Interfaces projects with a dimension source, an additional annotator from Low Agreement Resolution is asked only the dimensions still below agreement_threshold. Off: they answer every question.'
+          description: 'On Interfaces projects with a dimension source, an additional annotator from Low Agreement Resolution is asked only the dimensions still below agreement_threshold. Off: they answer every question. Only applies when the interface code uses the partialScope prop.'
           type: boolean
         low_agreement_source:
           allOf:
@@ -34595,7 +34595,7 @@ components:
           type: array
         low_agreement_partial_annotations:
           default: true
-          description: 'On Interfaces projects with a dimension source, an additional annotator from Low Agreement Resolution is asked only the dimensions still below agreement_threshold. Off: they answer every question.'
+          description: 'On Interfaces projects with a dimension source, an additional annotator from Low Agreement Resolution is asked only the dimensions still below agreement_threshold. Off: they answer every question. Only applies when the interface code uses the partialScope prop.'
           type: boolean
         low_agreement_source:
           allOf:
@@ -35805,7 +35805,7 @@ components:
           type: array
         low_agreement_partial_annotations:
           default: true
-          description: 'On Interfaces projects with a dimension source, an additional annotator from Low Agreement Resolution is asked only the dimensions still below agreement_threshold. Off: they answer every question.'
+          description: 'On Interfaces projects with a dimension source, an additional annotator from Low Agreement Resolution is asked only the dimensions still below agreement_threshold. Off: they answer every question. Only applies when the interface code uses the partialScope prop.'
           type: boolean
         low_agreement_source:
           allOf:
@@ -41439,7 +41439,7 @@ components:
           type: array
         low_agreement_partial_annotations:
           default: true
-          description: 'On Interfaces projects with a dimension source, an additional annotator from Low Agreement Resolution is asked only the dimensions still below agreement_threshold. Off: they answer every question.'
+          description: 'On Interfaces projects with a dimension source, an additional annotator from Low Agreement Resolution is asked only the dimensions still below agreement_threshold. Off: they answer every question. Only applies when the interface code uses the partialScope prop.'
           type: boolean
         low_agreement_source:
           allOf:
