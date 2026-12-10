@@ -25013,7 +25013,7 @@ components:
           type: integer
         title:
           description: Project Name
-          maxLength: 50
+          maxLength: 100
           minLength: 3
           nullable: true
           type: string
@@ -25884,8 +25884,8 @@ components:
           readOnly: true
           type: integer
         title:
-          description: Project name. Must be between 3 and 50 characters long.
-          maxLength: 50
+          description: Project name. Must be between 3 and 100 characters long.
+          maxLength: 100
           minLength: 3
           nullable: true
           type: string
@@ -26997,8 +26997,8 @@ components:
           readOnly: true
           type: integer
         title:
-          description: Blueprint name. Must be between 3 and 50 characters long.
-          maxLength: 50
+          description: Blueprint name. Must be between 3 and 100 characters long.
+          maxLength: 100
           nullable: true
           type: string
         updated_at:
@@ -27038,8 +27038,8 @@ components:
           readOnly: true
           type: integer
         title:
-          description: Blueprint name. Must be between 3 and 50 characters long.
-          maxLength: 50
+          description: Blueprint name. Must be between 3 and 100 characters long.
+          maxLength: 100
           nullable: true
           type: string
       required:
@@ -27071,8 +27071,8 @@ components:
           type: array
           writeOnly: true
         title:
-          description: Blueprint name. Must be between 3 and 50 characters long.
-          maxLength: 50
+          description: Blueprint name. Must be between 3 and 100 characters long.
+          maxLength: 100
           nullable: true
           type: string
       required:
@@ -34799,7 +34799,7 @@ components:
           type: integer
         title:
           description: Project Name
-          maxLength: 50
+          maxLength: 100
           minLength: 3
           nullable: true
           type: string
@@ -35219,7 +35219,7 @@ components:
           type: integer
         title:
           description: Project Title
-          maxLength: 50
+          maxLength: 100
           minLength: 3
           nullable: true
           type: string
@@ -35493,7 +35493,7 @@ components:
           type: string
         title:
           description: Project Title
-          maxLength: 50
+          maxLength: 100
           minLength: 3
           nullable: true
           type: string
@@ -36027,7 +36027,7 @@ components:
           type: integer
         title:
           description: Project Name
-          maxLength: 50
+          maxLength: 100
           minLength: 3
           nullable: true
           type: string
@@ -40172,8 +40172,8 @@ components:
           type: array
           writeOnly: true
         title:
-          description: Blueprint name. Must be between 3 and 50 characters long.
-          maxLength: 50
+          description: Blueprint name. Must be between 3 and 100 characters long.
+          maxLength: 100
           nullable: true
           type: string
       type: object
@@ -41573,7 +41573,7 @@ components:
           type: string
         title:
           description: Project Name
-          maxLength: 50
+          maxLength: 100
           minLength: 3
           nullable: true
           type: string
@@ -43260,8 +43260,8 @@ components:
           readOnly: true
           type: integer
         title:
-          description: Project name. Must be between 3 and 50 characters long.
-          maxLength: 50
+          description: Project name. Must be between 3 and 100 characters long.
+          maxLength: 100
           minLength: 3
           nullable: true
           type: string
@@ -43373,7 +43373,7 @@ components:
             * `settings,data` - Settings and tasks
         title:
           description: Project Name
-          maxLength: 50
+          maxLength: 100
           minLength: 3
           type: string
         workspace:
