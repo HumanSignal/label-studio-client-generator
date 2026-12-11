@@ -22715,6 +22715,43 @@ paths:
         - public
       x-fern-sdk-group-name: tasks
       x-fern-sdk-method-name: create_event
+  /api/tasks/{id}/people/:
+    get:
+      description: 'Everyone behind one people column of the Data Manager for a task: annotators (who annotated or is assigned), reviewers (who reviewed or is assigned) or comment authors. The Data Manager task list returns only the first of them per task; this returns all, in the same shape.'
+      operationId: api_tasks_people_retrieve
+      parameters:
+        - description: Task ID
+          in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+        - description: Which people to list
+          in: query
+          name: kind
+          required: true
+          schema:
+            enum:
+              - annotators
+              - comment_authors
+              - reviewers
+            type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TaskPeople'
+          description: ''
+      security:
+        - Token: []
+      summary: List the people of a task
+      tags:
+        - Tasks
+      x-fern-audiences:
+        - internal
+      x-fern-sdk-group-name: tasks
+      x-fern-sdk-method-name: list_people
   /api/token/:
     get:
       description: List all API tokens for the current user.
@@ -46959,6 +46996,18 @@ components:
       required:
         - event_key
         - event_time
+      type: object
+    TaskPeople:
+      description: Everyone behind one people column of a task, in the shape of the Data Manager cell entries.
+      properties:
+        people:
+          description: 'One entry per person: user_id, the user fields the Data Manager shows (avatar, initials, username, email, first_name, last_name, last_activity) and, by kind, annotated and review, or reviewed.'
+          items:
+            additionalProperties: {}
+            type: object
+          type: array
+      required:
+        - people
       type: object
     TaskSimple:
       description: |-
