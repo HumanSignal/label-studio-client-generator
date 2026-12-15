@@ -945,6 +945,7 @@ paths:
                     ground_truth: false
                     id: 1
                     lead_time: 10
+                    locked_answers: null
                     project: 1
                     result:
                       - from_name: bboxes
@@ -1016,6 +1017,7 @@ paths:
                     ground_truth: false
                     id: 1
                     lead_time: 10
+                    locked_answers: null
                     project: 1
                     result:
                       - from_name: bboxes
@@ -22560,6 +22562,7 @@ paths:
                       ground_truth: false
                       id: 1
                       lead_time: 10
+                      locked_answers: null
                       project: 1
                       result:
                         - from_name: bboxes
@@ -22634,6 +22637,7 @@ paths:
                     ground_truth: false
                     id: 1
                     lead_time: 10
+                    locked_answers: null
                     project: 1
                     result:
                       - from_name: bboxes
@@ -25261,7 +25265,12 @@ components:
           type: number
         locked_answers:
           description: For a partial annotation, the answers it was given pre-selected and locked, as result items. Never part of the result. Null when none
+          items:
+            additionalProperties: {}
+            type: object
           nullable: true
+          readOnly: true
+          type: array
         parent_annotation:
           description: Points to the parent annotation from which this annotation was created
           nullable: true
@@ -25307,6 +25316,7 @@ components:
         - created_at
         - created_username
         - id
+        - locked_answers
         - state
         - updated_at
       type: object
@@ -25381,9 +25391,6 @@ components:
           format: double
           nullable: true
           type: number
-        locked_answers:
-          description: For a partial annotation, the answers it was given pre-selected and locked, as result items. Never part of the result. Null when none
-          nullable: true
         parent_annotation:
           description: Points to the parent annotation from which this annotation was created
           nullable: true
@@ -25632,9 +25639,6 @@ components:
           format: double
           nullable: true
           type: number
-        locked_answers:
-          description: For a partial annotation, the answers it was given pre-selected and locked, as result items. Never part of the result. Null when none
-          nullable: true
         parent_annotation:
           description: Points to the parent annotation from which this annotation was created
           nullable: true
@@ -39843,9 +39847,6 @@ components:
           format: double
           nullable: true
           type: number
-        locked_answers:
-          description: For a partial annotation, the answers it was given pre-selected and locked, as result items. Never part of the result. Null when none
-          nullable: true
         parent_annotation:
           description: Points to the parent annotation from which this annotation was created
           nullable: true
