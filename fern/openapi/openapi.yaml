@@ -25259,6 +25259,9 @@ components:
           format: double
           nullable: true
           type: number
+        locked_answers:
+          description: For a partial annotation, the answers it was given pre-selected and locked, as result items. Never part of the result. Null when none
+          nullable: true
         parent_annotation:
           description: Points to the parent annotation from which this annotation was created
           nullable: true
@@ -25378,6 +25381,9 @@ components:
           format: double
           nullable: true
           type: number
+        locked_answers:
+          description: For a partial annotation, the answers it was given pre-selected and locked, as result items. Never part of the result. Null when none
+          nullable: true
         parent_annotation:
           description: Points to the parent annotation from which this annotation was created
           nullable: true
@@ -25626,6 +25632,9 @@ components:
           format: double
           nullable: true
           type: number
+        locked_answers:
+          description: For a partial annotation, the answers it was given pre-selected and locked, as result items. Never part of the result. Null when none
+          nullable: true
         parent_annotation:
           description: Points to the parent annotation from which this annotation was created
           nullable: true
@@ -39834,6 +39843,9 @@ components:
           format: double
           nullable: true
           type: number
+        locked_answers:
+          description: For a partial annotation, the answers it was given pre-selected and locked, as result items. Never part of the result. Null when none
+          nullable: true
         parent_annotation:
           description: Points to the parent annotation from which this annotation was created
           nullable: true
