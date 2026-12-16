@@ -10527,6 +10527,69 @@ paths:
         - projects
         - stats
       x-fern-sdk-method-name: data_quality_agreement_distribution
+  /api/projects/{id}/analytics/data-quality/agreement-analysis/over-time:
+    get:
+      description: |-
+        <Card href="https://humansignal.com/goenterprise">
+                <img style="pointer-events: none; margin-left: 0px; margin-right: 0px;" src="https://docs.humansignal.com/images/badge.svg" alt="Label Studio Enterprise badge"/>
+                <p style="margin-top: 10px; font-size: 14px;">
+                    This endpoint is not available in Label Studio Community Edition. [Learn more about Label Studio Enterprise](https://humansignal.com/goenterprise)
+                </p>
+            </Card>
+        Returns bucketed overall and per-dimension agreement time series across tasks with at least two non-cancelled annotations. Tasks are placed into the time bucket of their latest non-cancelled annotation update (falling back to Task.updated_at). Empty buckets return null so charts can distinguish missing activity from 0% agreement.
+      operationId: api_projects_analytics_data_quality_agreement_analysis_over_time_retrieve
+      parameters:
+        - description: End of date range (ISO-8601). Defaults to now.
+          in: query
+          name: end
+          schema:
+            format: date-time
+            type: string
+        - description: Bucket granularity; inferred from date range when omitted.
+          in: query
+          name: granularity
+          schema:
+            enum:
+              - daily
+              - hourly
+              - monthly
+              - weekly
+              - yearly
+            type: string
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+        - description: Start of date range (ISO-8601). Defaults to 30 days before end.
+          in: query
+          name: start
+          schema:
+            format: date-time
+            type: string
+        - description: IANA timezone name for bucket boundaries (defaults to UTC).
+          in: query
+          name: tz
+          schema:
+            type: string
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DataQualityAgreementOverTime'
+          description: ''
+      security:
+        - Token: []
+      summary: '✨ Data quality: agreement over time'
+      tags:
+        - Stats
+      x-fern-audiences:
+        - public
+      x-fern-sdk-group-name:
+        - projects
+        - stats
+      x-fern-sdk-method-name: data_quality_agreement_over_time
   /api/projects/{id}/annotation-history/:
     get:
       description: |-
@@ -28279,6 +28342,96 @@ components:
         - low_agreement_count
         - total_tasks
       type: object
+    DataQualityAgreementOverTime:
+      properties:
+        agreement_threshold:
+          format: double
+          nullable: true
+          type: number
+        buckets:
+          items:
+            format: date-time
+            type: string
+          type: array
+        dimensions:
+          items:
+            $ref: '#/components/schemas/DataQualityAgreementOverTimeDimension'
+          type: array
+        end:
+          format: date-time
+          type: string
+        granularity:
+          $ref: '#/components/schemas/GranularityEnum'
+        overall:
+          $ref: '#/components/schemas/DataQualityAgreementOverTimeSeries'
+        start:
+          format: date-time
+          type: string
+        task_counts:
+          items:
+            type: integer
+          type: array
+      required:
+        - agreement_threshold
+        - buckets
+        - dimensions
+        - end
+        - granularity
+        - overall
+        - start
+        - task_counts
+      type: object
+    DataQualityAgreementOverTimeDimension:
+      properties:
+        average:
+          format: double
+          nullable: true
+          type: number
+        control_tag:
+          nullable: true
+          type: string
+        from_name:
+          type: string
+        name:
+          type: string
+        trend_delta:
+          format: double
+          nullable: true
+          type: number
+        values:
+          items:
+            format: double
+            nullable: true
+            type: number
+          type: array
+      required:
+        - average
+        - from_name
+        - name
+        - trend_delta
+        - values
+      type: object
+    DataQualityAgreementOverTimeSeries:
+      properties:
+        average:
+          format: double
+          nullable: true
+          type: number
+        trend_delta:
+          format: double
+          nullable: true
+          type: number
+        values:
+          items:
+            format: double
+            nullable: true
+            type: number
+          type: array
+      required:
+        - average
+        - trend_delta
+        - values
+      type: object
     DataQualityConfusionPair:
       properties:
         actual:
@@ -30820,6 +30973,20 @@ components:
       required:
         - project
       type: object
+    GranularityEnum:
+      description: |-
+        * `hourly` - hourly
+        * `daily` - daily
+        * `weekly` - weekly
+        * `monthly` - monthly
+        * `yearly` - yearly
+      enum:
+        - hourly
+        - daily
+        - weekly
+        - monthly
+        - yearly
+      type: string
     HistoryAnchorUnavailable:
       properties:
         code:
