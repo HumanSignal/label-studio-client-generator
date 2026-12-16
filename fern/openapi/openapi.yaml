@@ -10536,7 +10536,7 @@ paths:
                     This endpoint is not available in Label Studio Community Edition. [Learn more about Label Studio Enterprise](https://humansignal.com/goenterprise)
                 </p>
             </Card>
-        Returns bucketed overall and per-dimension agreement time series across tasks with at least two non-cancelled annotations. Tasks are placed into the time bucket of their latest non-cancelled annotation update (falling back to Task.updated_at). Empty buckets return null so charts can distinguish missing activity from 0% agreement.
+        Returns bucketed overall and per-dimension agreement time series across completed tasks (is_labeled=True, having met their overlap requirement) with at least two non-cancelled annotations. Tasks are placed into the time bucket of their latest non-cancelled annotation update (falling back to Task.updated_at). Empty buckets return null so charts can distinguish missing activity from 0% agreement.
       operationId: api_projects_analytics_data_quality_agreement_analysis_over_time_retrieve
       parameters:
         - description: End of date range (ISO-8601). Defaults to now.
@@ -10585,11 +10585,7 @@ paths:
       tags:
         - Stats
       x-fern-audiences:
-        - public
-      x-fern-sdk-group-name:
-        - projects
-        - stats
-      x-fern-sdk-method-name: data_quality_agreement_over_time
+        - internal
   /api/projects/{id}/annotation-history/:
     get:
       description: |-
