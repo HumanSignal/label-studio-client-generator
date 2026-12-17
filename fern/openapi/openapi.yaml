@@ -9311,6 +9311,116 @@ paths:
         - Organizations
       x-fern-audiences:
         - internal
+  /api/organizations/{id}/service-accounts/:
+    post:
+      description: |-
+        <Card href="https://humansignal.com/goenterprise">
+                <img style="pointer-events: none; margin-left: 0px; margin-right: 0px;" src="https://docs.humansignal.com/images/badge.svg" alt="Label Studio Enterprise badge"/>
+                <p style="margin-top: 10px; font-size: 14px;">
+                    This endpoint is not available in Label Studio Community Edition. [Learn more about Label Studio Enterprise](https://humansignal.com/goenterprise)
+                </p>
+            </Card>
+        Create a service account in an organization. A service account has API access only and cannot log in to the app. Requires the Owner or Administrator role, and the caller must be allowed to assign the requested role. A service account cannot create other service accounts.
+
+        Service accounts with the Manager, Reviewer or Annotator role only reach the workspaces and projects they are members of: pass `workspace_ids` and `project_ids`, or add the account as a member later. IDs that do not exist in the organization are ignored.
+
+        The number of service accounts is limited by the license (1 by default). In Label Studio Enterprise Cloud the limit applies to the organization; on-prem it applies to the whole deployment.
+
+        The response carries two credentials. `token` is the long-lived personal access token: it is returned only in this response, so store it securely. `access_token` is a short-lived token to send as `Authorization: Bearer <access_token>`. When it expires, get a new one by posting the personal access token as `refresh` to `/api/token/refresh/`.
+      operationId: api_organizations_service_accounts_create
+      parameters:
+        - description: A unique integer value identifying this organization.
+          in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateServiceAccountRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CreateServiceAccountRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CreateServiceAccountRequest'
+        required: true
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServiceAccountCreated'
+          description: ''
+        '400':
+          description: Invalid name or role, or a role the caller cannot assign.
+        '403':
+          description: The caller is not an Owner or Administrator, the caller is a service account, service accounts are not available on the current plan, or the service account limit has been reached.
+        '404':
+          description: Organization not found.
+      security:
+        - Token: []
+      summary: ✨ Create service account
+      tags:
+        - Organizations
+        - Service Accounts
+      x-fern-audiences:
+        - public
+      x-fern-sdk-group-name:
+        - organizations
+        - service_accounts
+      x-fern-sdk-method-name: create
+  /api/organizations/{id}/service-accounts/{user_pk}/token/reset/:
+    post:
+      description: |-
+        <Card href="https://humansignal.com/goenterprise">
+                <img style="pointer-events: none; margin-left: 0px; margin-right: 0px;" src="https://docs.humansignal.com/images/badge.svg" alt="Label Studio Enterprise badge"/>
+                <p style="margin-top: 10px; font-size: 14px;">
+                    This endpoint is not available in Label Studio Community Edition. [Learn more about Label Studio Enterprise](https://humansignal.com/goenterprise)
+                </p>
+            </Card>
+        Revoke every token of a service account and issue a new one. Requires the Owner or Administrator role. A service account cannot reset service account tokens, its own included: to rotate its own token, a service account uses `/api/token/rotate/`. An access token issued before the reset can keep working until it expires, a few minutes at most.
+
+        The response carries two credentials. `token` is the long-lived personal access token: it is returned only in this response, so store it securely. `access_token` is a short-lived token to send as `Authorization: Bearer <access_token>`. When it expires, get a new one by posting the personal access token as `refresh` to `/api/token/refresh/`.
+      operationId: api_organizations_service_accounts_token_reset_create
+      parameters:
+        - description: A unique integer value identifying this organization.
+          in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+        - description: User ID of the service account, the `id` returned when it was created.
+          in: path
+          name: user_pk
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServiceAccountTokenReset'
+          description: ''
+        '403':
+          description: The caller is not an Owner or Administrator, the caller is a service account, or service accounts are not available on the current plan.
+        '404':
+          description: No service account with this user ID in the organization.
+      security:
+        - Token: []
+      summary: ✨ Reset service account token
+      tags:
+        - Organizations
+        - Service Accounts
+      x-fern-audiences:
+        - public
+      x-fern-sdk-group-name:
+        - organizations
+        - service_accounts
+      x-fern-sdk-method-name: reset_token
   /api/organizations/{id}/set-default-role:
     patch:
       description: |-
@@ -24306,7 +24416,7 @@ components:
       properties:
         role:
           allOf:
-            - $ref: '#/components/schemas/ActingRoleStartRoleEnum'
+            - $ref: '#/components/schemas/ServiceAccountRoleEnum'
           description: |-
             Role to act as
 
@@ -24317,18 +24427,6 @@ components:
       required:
         - role
       type: object
-    ActingRoleStartRoleEnum:
-      description: |-
-        * `AD` - Administrator
-        * `MA` - Manager
-        * `RE` - Reviewer
-        * `AN` - Annotator
-      enum:
-        - AD
-        - MA
-        - RE
-        - AN
-      type: string
     ActionsEnum:
       description: |-
         * `PROJECT_CREATED` - PROJECT_CREATED
@@ -28240,6 +28338,37 @@ components:
           type: integer
       required:
         - title
+      type: object
+    CreateServiceAccountRequest:
+      properties:
+        name:
+          description: Display name for the service account
+          maxLength: 256
+          minLength: 1
+          type: string
+        project_ids:
+          description: Project IDs to grant access to
+          items:
+            type: integer
+          type: array
+        role:
+          allOf:
+            - $ref: '#/components/schemas/ServiceAccountRoleEnum'
+          description: |-
+            Organization role
+
+            * `AD` - Administrator
+            * `MA` - Manager
+            * `RE` - Reviewer
+            * `AN` - Annotator
+        workspace_ids:
+          description: Workspace IDs to grant access to
+          items:
+            type: integer
+          type: array
+      required:
+        - name
+        - role
       type: object
     CustomFunctionCodeRequestRequest:
       properties:
@@ -46593,6 +46722,94 @@ components:
           allOf:
             - $ref: '#/components/schemas/SerializationOptionRequest'
           description: JSON dict with parameters
+      type: object
+    ServiceAccountCreated:
+      description: A newly created service account and its tokens.
+      properties:
+        access_token:
+          description: 'Short-lived access token to send as `Authorization: Bearer <access_token>`'
+          readOnly: true
+          type: string
+        access_token_expires_at:
+          description: When the access token expires (ISO 8601)
+          format: date-time
+          readOnly: true
+          type: string
+        email:
+          description: Generated placeholder address; it does not receive email
+          format: email
+          type: string
+        expires_at:
+          description: When the personal access token expires (ISO 8601)
+          format: date-time
+          readOnly: true
+          type: string
+        id:
+          description: User ID of the service account
+          type: integer
+        name:
+          type: string
+        role:
+          description: Organization role
+          readOnly: true
+          type: string
+        token:
+          description: Long-lived personal access token. Returned only in this response
+          readOnly: true
+          type: string
+        user_type:
+          description: Always `service`
+          readOnly: true
+          type: string
+      required:
+        - access_token
+        - access_token_expires_at
+        - email
+        - expires_at
+        - id
+        - name
+        - role
+        - token
+        - user_type
+      type: object
+    ServiceAccountRoleEnum:
+      description: |-
+        * `AD` - Administrator
+        * `MA` - Manager
+        * `RE` - Reviewer
+        * `AN` - Annotator
+      enum:
+        - AD
+        - MA
+        - RE
+        - AN
+      type: string
+    ServiceAccountTokenReset:
+      description: The new tokens of a service account.
+      properties:
+        access_token:
+          description: 'Short-lived access token to send as `Authorization: Bearer <access_token>`'
+          readOnly: true
+          type: string
+        access_token_expires_at:
+          description: When the access token expires (ISO 8601)
+          format: date-time
+          readOnly: true
+          type: string
+        expires_at:
+          description: When the personal access token expires (ISO 8601)
+          format: date-time
+          readOnly: true
+          type: string
+        token:
+          description: Long-lived personal access token. Returned only in this response
+          readOnly: true
+          type: string
+      required:
+        - access_token
+        - access_token_expires_at
+        - expires_at
+        - token
       type: object
     SessionTimeoutPolicy:
       properties:
